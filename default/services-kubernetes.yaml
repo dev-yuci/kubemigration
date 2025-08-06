@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2025-08-01T20:08:31Z"
+  labels:
+    component: apiserver
+    provider: kubernetes
+  name: kubernetes
+  namespace: default
+  resourceVersion: "115343"
+  uid: 2c962f5e-e6c3-4324-b2eb-0381bfa155f3
+spec:
+  clusterIP: 10.247.0.1
+  clusterIPs:
+  - 10.247.0.1
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 5444
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

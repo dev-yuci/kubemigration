@@ -1,0 +1,289 @@
+apiVersion: v1
+data:
+  localpv_thinpool_over_subscription: "80"
+  throttle.json: |-
+    {
+      "throttles": {
+        "ECS_ATTACH": {
+          "duration": "1m",
+          "burst": 540,
+          "description": "/v2/{project_id}/servers/{server_id}/os-volume_attachments"
+        },
+        "ECS_DETACH": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v2/{project_id}/servers/{server_id}/os-volume_attachments/{volume_id}"
+        },
+        "ECS_ATTACHV1": {
+          "duration": "1m",
+          "burst": 540,
+          "description": "/v1/{project_id}/cloudservers/{server_id}/attachvolume"
+        },
+        "ECS_DETACHV1": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/cloudservers/{server_id}/detachvolume/{volume_id}"
+        },
+        "ECS_CLOUD_SERVER_DETAIL_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/cloudservers/{server_id}"
+        },
+        "ECS_CLOUD_SERVER_FLAVOR_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/cloudservers/flavors"
+        },
+        "ECS_SERVER_ATTACHMENTS_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v2.1/servers/{server_id}/block_device"
+        },
+        "ECS_SERVER_ATTACHMENTS_V1_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/cloudservers/{server_id}/block_device/{volume_id}"
+        },
+        "ECS_SERVE_VM_DETAIL_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1.0/servers"
+        },
+        "ECS_CLOUD_SERVER_JOB_GET": {
+          "duration": "1m",
+          "burst": 4500,
+          "description": "/v1/{project_id}/jobs/{job_id}"
+        },
+        "EVS_VOLUME_CREATE": {
+          "duration": "1m",
+          "burst": 1350,
+          "description": "/v2/{project_id}/volumes"
+        },
+        "EVS_OS_VENDOR_VOLUME_DETAIL_LIST": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/{project_id}/os-vendor-volumes/detail"
+        },
+        "EVS_JOB_GET": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v1/{project_id}/jobs/{job_id}"
+        },
+        "EVS_VOLUME_GET": {
+          "duration": "1m",
+          "burst": 3600,
+          "description": "/v2/{project_id}/os-vendor-volumes/{volume_id}"
+        },
+        "EVS_VOLUME_DETAIL_LIST": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/{project_id}/volumes/detail"
+        },
+        "EVS_VOLUME_DELETE": {
+          "duration": "1m",
+          "burst": 1350,
+          "description": "/v2/{project_id}/volumes/{volume_id}"
+        },
+
+        "EVS_VOLUME_LIST": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/{project_id}/volumes"
+        },
+        "EVS_VOLUME_TYPE_GET": {
+          "duration": "1m",
+          "burst": 2700,
+          "description": "/v2/{project_id}/types"
+        },
+        "EVS_VOLUME_EXPAND": {
+          "duration": "1m",
+          "burst": 270,
+          "description": "/v2/{project_id}/volumes/{volume_id}/action"
+        },
+        "EVS_METADATA_SET": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/{project_id}/volumes/{volume_id}/metadata"
+        },
+        "EVS_METADATA_DELETE": {
+          "duration": "1m",
+          "burst": 2700,
+          "description": "/v2/{project_id}/volumes/{volume_id}/metadata/{key}"
+        },
+        "EVS_METADATA_GET": {
+          "duration": "1m",
+          "burst": 2700,
+          "description": "/v2/{project_id}/volumes/{volume_id}/metadata"
+        },
+        "EVS_SERVER_ATTACHMENT_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v2.1/servers/{server_id}/block_device/{volume_id}"
+        },
+        "EVS_SERVER_ATTACHMENT_V1_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/cloudservers/{server_id}/block_device/{volume_id}"
+        },
+        "EVS_SNAPSHOT_CREATE": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/{project_id}/snapshots"
+        },
+        "EVS_SNAPSHOT_DELETE": {
+          "duration": "1m",
+          "burst": 1350,
+          "description": "/v2/{project_id}/snapshots/{snapshot_id}"
+        },
+        "EVS_SNAPSHOT_LIST": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/{project_id}/snapshots"
+        },
+        "EVS_SNAPSHOT_GET": {
+          "duration": "1m",
+          "burst": 2700,
+          "description": "/v2/{project_id}/snapshots/{snapshot_id}"
+        },
+        "EVS_CLOUD_VOLUME_CREATE": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v2.1/{project_id}/cloudvolumes"
+        },
+        "EVS_CLOUD_VOLUME_DELETE": {
+          "duration": "1m",
+          "burst": 1350,
+          "description": "/v2/{project_id}/cloudvolumes/{volume_id}"
+        },
+        "EVS_CLOUD_VOLUME_UNSUBSCRIBE": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v2/{project_id}/cloudvolumes/unsubscribe"
+        },
+        "EVS_CLOUD_VOLUME_TAG_POST": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/{project_id}/cloudvolumes/{volume_id}/tags/action"
+        },
+        "SFS_VOLUME_CREATE": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2/{project_id}/shares"
+        },
+        "SFS_VOLUME_GET": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2/{project_id}/shares/{share_id}"
+        },
+        "SFS_VOLUME_DELETE": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2/{project_id}/shares/{share_id}"
+        },
+        "SFS_VOLUME_LIST": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2{project_id}/shares/detail"
+        },
+        "SFS_VOLUME_DETAIL_LIST": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2/{project_id}/shares/detail"
+        },
+        "SFS_ACCESS_GET": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2/{project_id}/shares/{share_id}/action"
+        },
+        "SFS_ACCESS_CREATE": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2{project_id}/shares/{share_id}/action"
+        },
+        "SFS_VOLUME_EXPAND": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2/{project_id}/shares/{share_id}/action"
+        },
+        "SFS_AVAILABILITY_ZONE_GET": {
+          "duration": "1m",
+          "burst": 180,
+          "description": "/v2/{project_id}/availability-zones?share_az=true"
+        },
+        "SFS_TURBO_VOLUME_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/sfs-turbo/shares/{share_id}"
+        },
+        "SFS_TURBO_VOLUME_LIST": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/sfs-turbo/shares/detail"
+        },
+        "SFS_TURBO_VOLUME_EXPAND": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/sfs-turbo/shares/{share_id}/action"
+        },
+        "SFS_TURBO_SUB_PATH_CREATE": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/sfs-turbo/shares/{share_id}/fs/dir"
+        },
+        "SFS_TURBO_SUB_PATH_DELETE": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/sfs-turbo/shares/{share_id}/fs/dir"
+        },
+        "VOLUME_QUOTA_GET": {
+          "duration": "1m",
+          "burst": 450,
+          "description": "/v2/{project_id}/os-quota-sets/{target_project_id}"
+        },
+        "IMS_IMAGE_DETAIL_GET": {
+          "duration": "1m",
+          "burst": 1800,
+          "description": "/v2/images/{image_id}"
+        },
+        "BMS_BAREMETAL_SERVER_DETAIL_GET": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/{project_id}/baremetalservers/{server_id}"
+        },
+        "BMS_BAREMETAL_SERVER_FLAVOR_GET": {
+          "duration": "1m",
+          "burst": 450,
+          "description": "/v1/{project_id}/baremetalservers/flavors"
+        },
+        "SFS_TURBO_DIR_QUOTA_CREATE": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/%s/sfs-turbo/shares/%s/fs/dir-quota"
+        },
+        "SFS_TURBO_DIR_QUOTA_QUERY": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/%s/sfs-turbo/shares/%s/fs/dir-quota"
+        },
+        "SFS_TURBO_DIR_QUOTA_UPDATE": {
+          "duration": "1m",
+          "burst": 900,
+          "description": "/v1/%s/sfs-turbo/shares/%s/fs/dir-quota"
+        }
+      }
+    }
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"localpv_thinpool_over_subscription":"80","throttle.json":"{\n  \"throttles\": {\n    \"ECS_ATTACH\": {\n      \"duration\": \"1m\",\n      \"burst\": 540,\n      \"description\": \"/v2/{project_id}/servers/{server_id}/os-volume_attachments\"\n    },\n    \"ECS_DETACH\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v2/{project_id}/servers/{server_id}/os-volume_attachments/{volume_id}\"\n    },\n    \"ECS_ATTACHV1\": {\n      \"duration\": \"1m\",\n      \"burst\": 540,\n      \"description\": \"/v1/{project_id}/cloudservers/{server_id}/attachvolume\"\n    },\n    \"ECS_DETACHV1\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/cloudservers/{server_id}/detachvolume/{volume_id}\"\n    },\n    \"ECS_CLOUD_SERVER_DETAIL_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/cloudservers/{server_id}\"\n    },\n    \"ECS_CLOUD_SERVER_FLAVOR_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/cloudservers/flavors\"\n    },\n    \"ECS_SERVER_ATTACHMENTS_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v2.1/servers/{server_id}/block_device\"\n    },\n    \"ECS_SERVER_ATTACHMENTS_V1_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/cloudservers/{server_id}/block_device/{volume_id}\"\n    },\n    \"ECS_SERVE_VM_DETAIL_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1.0/servers\"\n    },\n    \"ECS_CLOUD_SERVER_JOB_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 4500,\n      \"description\": \"/v1/{project_id}/jobs/{job_id}\"\n    },\n    \"EVS_VOLUME_CREATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 1350,\n      \"description\": \"/v2/{project_id}/volumes\"\n    },\n    \"EVS_OS_VENDOR_VOLUME_DETAIL_LIST\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/{project_id}/os-vendor-volumes/detail\"\n    },\n    \"EVS_JOB_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v1/{project_id}/jobs/{job_id}\"\n    },\n    \"EVS_VOLUME_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 3600,\n      \"description\": \"/v2/{project_id}/os-vendor-volumes/{volume_id}\"\n    },\n    \"EVS_VOLUME_DETAIL_LIST\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/{project_id}/volumes/detail\"\n    },\n    \"EVS_VOLUME_DELETE\": {\n      \"duration\": \"1m\",\n      \"burst\": 1350,\n      \"description\": \"/v2/{project_id}/volumes/{volume_id}\"\n    },\n\n    \"EVS_VOLUME_LIST\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/{project_id}/volumes\"\n    },\n    \"EVS_VOLUME_TYPE_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 2700,\n      \"description\": \"/v2/{project_id}/types\"\n    },\n    \"EVS_VOLUME_EXPAND\": {\n      \"duration\": \"1m\",\n      \"burst\": 270,\n      \"description\": \"/v2/{project_id}/volumes/{volume_id}/action\"\n    },\n    \"EVS_METADATA_SET\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/{project_id}/volumes/{volume_id}/metadata\"\n    },\n    \"EVS_METADATA_DELETE\": {\n      \"duration\": \"1m\",\n      \"burst\": 2700,\n      \"description\": \"/v2/{project_id}/volumes/{volume_id}/metadata/{key}\"\n    },\n    \"EVS_METADATA_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 2700,\n      \"description\": \"/v2/{project_id}/volumes/{volume_id}/metadata\"\n    },\n    \"EVS_SERVER_ATTACHMENT_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v2.1/servers/{server_id}/block_device/{volume_id}\"\n    },\n    \"EVS_SERVER_ATTACHMENT_V1_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/cloudservers/{server_id}/block_device/{volume_id}\"\n    },\n    \"EVS_SNAPSHOT_CREATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/{project_id}/snapshots\"\n    },\n    \"EVS_SNAPSHOT_DELETE\": {\n      \"duration\": \"1m\",\n      \"burst\": 1350,\n      \"description\": \"/v2/{project_id}/snapshots/{snapshot_id}\"\n    },\n    \"EVS_SNAPSHOT_LIST\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/{project_id}/snapshots\"\n    },\n    \"EVS_SNAPSHOT_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 2700,\n      \"description\": \"/v2/{project_id}/snapshots/{snapshot_id}\"\n    },\n    \"EVS_CLOUD_VOLUME_CREATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v2.1/{project_id}/cloudvolumes\"\n    },\n    \"EVS_CLOUD_VOLUME_DELETE\": {\n      \"duration\": \"1m\",\n      \"burst\": 1350,\n      \"description\": \"/v2/{project_id}/cloudvolumes/{volume_id}\"\n    },\n    \"EVS_CLOUD_VOLUME_UNSUBSCRIBE\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v2/{project_id}/cloudvolumes/unsubscribe\"\n    },\n    \"EVS_CLOUD_VOLUME_TAG_POST\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/{project_id}/cloudvolumes/{volume_id}/tags/action\"\n    },\n    \"SFS_VOLUME_CREATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2/{project_id}/shares\"\n    },\n    \"SFS_VOLUME_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2/{project_id}/shares/{share_id}\"\n    },\n    \"SFS_VOLUME_DELETE\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2/{project_id}/shares/{share_id}\"\n    },\n    \"SFS_VOLUME_LIST\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2{project_id}/shares/detail\"\n    },\n    \"SFS_VOLUME_DETAIL_LIST\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2/{project_id}/shares/detail\"\n    },\n    \"SFS_ACCESS_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2/{project_id}/shares/{share_id}/action\"\n    },\n    \"SFS_ACCESS_CREATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2{project_id}/shares/{share_id}/action\"\n    },\n    \"SFS_VOLUME_EXPAND\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2/{project_id}/shares/{share_id}/action\"\n    },\n    \"SFS_AVAILABILITY_ZONE_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 180,\n      \"description\": \"/v2/{project_id}/availability-zones?share_az=true\"\n    },\n    \"SFS_TURBO_VOLUME_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/sfs-turbo/shares/{share_id}\"\n    },\n    \"SFS_TURBO_VOLUME_LIST\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/sfs-turbo/shares/detail\"\n    },\n    \"SFS_TURBO_VOLUME_EXPAND\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/sfs-turbo/shares/{share_id}/action\"\n    },\n    \"SFS_TURBO_SUB_PATH_CREATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/sfs-turbo/shares/{share_id}/fs/dir\"\n    },\n    \"SFS_TURBO_SUB_PATH_DELETE\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/sfs-turbo/shares/{share_id}/fs/dir\"\n    },\n    \"VOLUME_QUOTA_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 450,\n      \"description\": \"/v2/{project_id}/os-quota-sets/{target_project_id}\"\n    },\n    \"IMS_IMAGE_DETAIL_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 1800,\n      \"description\": \"/v2/images/{image_id}\"\n    },\n    \"BMS_BAREMETAL_SERVER_DETAIL_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/{project_id}/baremetalservers/{server_id}\"\n    },\n    \"BMS_BAREMETAL_SERVER_FLAVOR_GET\": {\n      \"duration\": \"1m\",\n      \"burst\": 450,\n      \"description\": \"/v1/{project_id}/baremetalservers/flavors\"\n    },\n    \"SFS_TURBO_DIR_QUOTA_CREATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/%s/sfs-turbo/shares/%s/fs/dir-quota\"\n    },\n    \"SFS_TURBO_DIR_QUOTA_QUERY\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/%s/sfs-turbo/shares/%s/fs/dir-quota\"\n    },\n    \"SFS_TURBO_DIR_QUOTA_UPDATE\": {\n      \"duration\": \"1m\",\n      \"burst\": 900,\n      \"description\": \"/v1/%s/sfs-turbo/shares/%s/fs/dir-quota\"\n    }\n  }\n}"},"kind":"ConfigMap","metadata":{"annotations":{"meta.helm.sh/release-name":"cceaddon-everest","meta.helm.sh/release-namespace":"kube-system"},"creationTimestamp":"2025-08-01T08:45:38Z","labels":{"app.kubernetes.io/managed-by":"Helm","release":"cceaddon-everest"},"name":"everest-driver-th-config","namespace":"kube-system","resourceVersion":"579","uid":"d28cd94b-2cd4-4eec-aeaa-32593a785e60"}}
+    meta.helm.sh/release-name: cceaddon-everest
+    meta.helm.sh/release-namespace: kube-system
+  creationTimestamp: "2025-08-01T08:45:38Z"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    release: cceaddon-everest
+  name: everest-driver-th-config
+  namespace: kube-system
+  resourceVersion: "86428"
+  uid: d28cd94b-2cd4-4eec-aeaa-32593a785e60

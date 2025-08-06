@@ -1,0 +1,174 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2025-08-01T20:08:33Z"
+  generateName: cartservice-5bc89885d5-
+  labels:
+    app: cartservice
+    pod-template-hash: 5bc89885d5
+  name: cartservice-5bc89885d5-9sf4v
+  namespace: demo-app
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: cartservice-5bc89885d5
+    uid: 24cd4b7a-f844-454a-b1ac-be2d77f3637e
+  resourceVersion: "211434"
+  uid: 1b5b90b1-d903-4518-b15b-8aebeecbfee0
+spec:
+  containers:
+  - env:
+    - name: REDIS_ADDR
+      valueFrom:
+        configMapKeyRef:
+          key: redis_addr
+          name: redis-config
+    image: swr.tr-west-1.myhuaweicloud.com/cce-training/cartservice:latest
+    imagePullPolicy: Always
+    livenessProbe:
+      failureThreshold: 3
+      grpc:
+        port: 7070
+        service: ""
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 1
+    name: server
+    ports:
+    - containerPort: 7070
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      grpc:
+        port: 7070
+        service: ""
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 1
+    resources:
+      limits:
+        cpu: 300m
+        memory: 128Mi
+      requests:
+        cpu: 200m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-bn5vc
+      readOnly: true
+  dnsConfig:
+    options:
+    - name: timeout
+      value: "2"
+    - name: single-request-reopen
+      value: ""
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: 192.168.0.108
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 5
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-bn5vc
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:06Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-04T08:26:06Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:07Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:07Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-04T08:26:06Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://609568459b1a583f9a9fdd6411397dfabe41204505f635c6b831da2168f34a36
+    image: swr.tr-west-1.myhuaweicloud.com/cce-training/cartservice:latest
+    imageID: swr.tr-west-1.myhuaweicloud.com/cce-training/cartservice@sha256:92db114731260a557dec3fb714baaaaf791862ada3cb92ee42d2ea9ca6e0334e
+    lastState:
+      terminated:
+        containerID: containerd://60aed984cff0aaba7638d519148a348aa6e56294cd8f513175a4a09dc5b2299f
+        exitCode: 255
+        finishedAt: "2025-08-06T05:36:08Z"
+        reason: Unknown
+        startedAt: "2025-08-05T07:38:32Z"
+    name: server
+    ready: true
+    restartCount: 4
+    started: true
+    state:
+      running:
+        startedAt: "2025-08-06T05:37:05Z"
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-bn5vc
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.0.108
+  hostIPs:
+  - ip: 192.168.0.108
+  phase: Running
+  podIP: 10.0.0.140
+  podIPs:
+  - ip: 10.0.0.140
+  qosClass: Burstable
+  startTime: "2025-08-04T08:26:06Z"

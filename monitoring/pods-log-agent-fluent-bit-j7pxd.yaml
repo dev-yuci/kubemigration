@@ -1,0 +1,655 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{"prometheus.io/path":"/api/v2/metrics/prometheus","prometheus.io/port":"2020","prometheus.io/scheme":"http","prometheus.io/scrape":"true"},"creationTimestamp":"2025-08-01T10:26:53Z","generateName":"log-agent-fluent-bit-","labels":{"app":"log-agent-fluent-bit","controller-revision-hash":"6fb4cb9c64","pod-template-generation":"1","release":"cceaddon-log-agent"},"name":"log-agent-fluent-bit-j7pxd","namespace":"monitoring","ownerReferences":[{"apiVersion":"apps/v1","blockOwnerDeletion":true,"controller":true,"kind":"DaemonSet","name":"log-agent-fluent-bit","uid":"f081c975-d472-49f5-9c90-15ae39251aa9"}],"resourceVersion":"24066","uid":"7be65f6d-0032-46f4-89fa-829c4297cb99"},"spec":{"affinity":{"nodeAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":{"nodeSelectorTerms":[{"matchFields":[{"key":"metadata.name","operator":"In","values":["192.168.0.108"]}]}]}}},"containers":[{"args":["--kubelet-token-path=/var/paas/token/kubelet_token","--symlink-with-lts=true"],"env":[{"name":"NODE_IP","valueFrom":{"fieldRef":{"apiVersion":"v1","fieldPath":"status.hostIP"}}},{"name":"APP_NAME","value":"CCE"},{"name":"PAAS_CRYPTO_PATH","value":"/etc/cipher"}],"image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/log-config:1.7.3","imagePullPolicy":"IfNotPresent","livenessProbe":{"exec":{"command":["/bin/bash","-c","component_status=$(ps -ef | grep /usr/bin/log-config | grep -v grep | wc -l); if [ \"$component_status\" != \"1\" ]; then echo \"cop-logs running error\"; exit 1; fi"]},"failureThreshold":3,"initialDelaySeconds":20,"periodSeconds":20,"successThreshold":1,"timeoutSeconds":10},"name":"cop-logs","resources":{"limits":{"cpu":"1","memory":"1Gi"},"requests":{"cpu":"100m","memory":"100Mi"}},"securityContext":{"capabilities":{"add":["DAC_OVERRIDE","FOWNER","DAC_READ_SEARCH","SYS_PTRACE"]},"readOnlyRootFilesystem":true,"runAsGroup":10000,"runAsUser":10000},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File","volumeMounts":[{"mountPath":"/var/paas/token","name":"identitytoken","readOnly":true},{"mountPath":"/etc/localtime","name":"localtime","readOnly":true},{"mountPath":"/run/containerd","mountPropagation":"HostToContainer","name":"runcontainerd","readOnly":true},{"mountPath":"/var/log","mountPropagation":"HostToContainer","name":"varlog","readOnly":true},{"mountPath":"/var/lib/docker","mountPropagation":"HostToContainer","name":"varlibdocker","readOnly":true},{"mountPath":"/var/lib/containerd","mountPropagation":"HostToContainer","name":"varlibcontainerd","readOnly":true},{"mountPath":"/var/log/containers-symlinks","name":"symlinks"},{"mountPath":"/mnt/paas/kubernetes/kubelet","mountPropagation":"HostToContainer","name":"kubeletrootdir","readOnly":true},{"mountPath":"/var/roots/tmp","mountPropagation":"HostToContainer","name":"rootstmp","readOnly":true},{"mountPath":"/var/roots","mountPropagation":"HostToContainer","name":"roots","readOnly":true},{"mountPath":"/mnt/paas/runtime","mountPropagation":"HostToContainer","name":"mntpaasruntime","readOnly":true},{"mountPath":"/etc/cipher/root.key","name":"rootkey","readOnly":true},{"mountPath":"/etc/cipher/common_shared.key","name":"commonsharedkey","readOnly":true},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-kzz4v","readOnly":true}]},{"command":["/bin/bash","-c","/fluent-bit/bin/fluent-watcher"],"env":[{"name":"POD_IP","valueFrom":{"fieldRef":{"apiVersion":"v1","fieldPath":"status.podIP"}}},{"name":"NODE_IP","valueFrom":{"fieldRef":{"apiVersion":"v1","fieldPath":"status.hostIP"}}},{"name":"KUBELET_PORT","value":"10250"},{"name":"CLUSTER_ID","value":"6203370f-6eb3-11f0-81dd-0255ac10003e"},{"name":"CLUSTER_NAME","value":"kubemigrate"}],"image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3","imagePullPolicy":"IfNotPresent","livenessProbe":{"failureThreshold":3,"initialDelaySeconds":20,"periodSeconds":20,"successThreshold":1,"tcpSocket":{"port":2020},"timeoutSeconds":10},"name":"fluent-bit","ports":[{"containerPort":2020,"name":"httpserver","protocol":"TCP"},{"containerPort":2021,"name":"metric-port","protocol":"TCP"}],"resources":{"limits":{"cpu":"2","memory":"2Gi"},"requests":{"cpu":"100m","memory":"200Mi"}},"securityContext":{"capabilities":{"add":["DAC_OVERRIDE","FOWNER","DAC_READ_SEARCH","SYS_PTRACE"]},"readOnlyRootFilesystem":true,"runAsGroup":10000,"runAsUser":10000},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File","volumeMounts":[{"mountPath":"/etc/localtime","name":"localtime","readOnly":true},{"mountPath":"/var/log","mountPropagation":"HostToContainer","name":"varlog","readOnly":true},{"mountPath":"/var/paas/sys/log","mountPropagation":"HostToContainer","name":"varpaassyslog"},{"mountPath":"/var/lib/docker","mountPropagation":"HostToContainer","name":"varlibdocker","readOnly":true},{"mountPath":"/var/lib/containerd","mountPropagation":"HostToContainer","name":"varlibcontainerd","readOnly":true},{"mountPath":"/var/log/containers-symlinks","name":"symlinks","readOnly":true},{"mountPath":"/mnt/paas/kubernetes/kubelet","mountPropagation":"HostToContainer","name":"kubeletrootdir","readOnly":true},{"mountPath":"/fluent-bit/etc","name":"config","readOnly":true},{"mountPath":"/etc/cipher/root.key","name":"rootkey","readOnly":true},{"mountPath":"/etc/cipher/common_shared.key","name":"commonsharedkey","readOnly":true},{"mountPath":"/fluent-bit/credential","name":"paas-elb","readOnly":true},{"mountPath":"/fluent-bit/etc/plugins","name":"plugins-conf","readOnly":true},{"mountPath":"/var/paas/cert","name":"cert","readOnly":true},{"mountPath":"/db","name":"fluentbitdbfile"},{"mountPath":"/var/roots","mountPropagation":"HostToContainer","name":"roots","readOnly":true},{"mountPath":"/var/roots/tmp","mountPropagation":"HostToContainer","name":"rootstmp","readOnly":true},{"mountPath":"/mnt/paas/runtime","mountPropagation":"HostToContainer","name":"mntpaasruntime","readOnly":true},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-kzz4v","readOnly":true}]}],"dnsConfig":{"options":[{"name":"single-request-reopen","value":""},{"name":"timeout","value":"2"}]},"dnsPolicy":"ClusterFirst","enableServiceLinks":true,"imagePullSecrets":[{"name":"default-secret"}],"initContainers":[{"command":["/bin/sh","-c","mkdir -p /var/paas/log-agent/fluent-bit \u0026\u0026 chmod -R 750 /var/paas/log-agent \u0026\u0026 chown -R 10000:10000 /var/paas/log-agent \u0026\u0026 mkdir -p /var/paas/sys/log/fluent-bit-buffers \u0026\u0026 chmod -R 750 /var/paas/sys/log/fluent-bit-buffers \u0026\u0026 chown -R 10000:10000 /var/paas/sys/log/fluent-bit-buffers"],"env":[{"name":"POD_IP","valueFrom":{"fieldRef":{"apiVersion":"v1","fieldPath":"status.podIP"}}}],"image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3","imagePullPolicy":"IfNotPresent","name":"init-fluent-bit","resources":{"limits":{"cpu":"100m","memory":"100Mi"},"requests":{"cpu":"50m","memory":"50Mi"}},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File","volumeMounts":[{"mountPath":"/var/paas","name":"varpaas"},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-kzz4v","readOnly":true}]}],"nodeName":"192.168.0.108","preemptionPolicy":"PreemptLowerPriority","priority":2000000000,"priorityClassName":"system-cluster-critical","restartPolicy":"Always","schedulerName":"default-scheduler","securityContext":{"fsGroup":10000},"serviceAccount":"log-agent-serviceaccount","serviceAccountName":"log-agent-serviceaccount","terminationGracePeriodSeconds":10,"tolerations":[{"operator":"Exists"},{"effect":"NoExecute","key":"node.kubernetes.io/not-ready","operator":"Exists"},{"effect":"NoExecute","key":"node.kubernetes.io/unreachable","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/disk-pressure","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/memory-pressure","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/pid-pressure","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/unschedulable","operator":"Exists"}],"volumes":[{"hostPath":{"path":"/etc/localtime","type":""},"name":"localtime"},{"hostPath":{"path":"/run/containerd","type":""},"name":"runcontainerd"},{"hostPath":{"path":"/var/log/containers-symlinks","type":"DirectoryOrCreate"},"name":"symlinks"},{"hostPath":{"path":"/mnt/paas/kubernetes/kubelet","type":""},"name":"kubeletrootdir"},{"hostPath":{"path":"/var/log","type":""},"name":"varlog"},{"hostPath":{"path":"/var/lib/docker","type":""},"name":"varlibdocker"},{"hostPath":{"path":"/var/lib/containerd","type":"DirectoryOrCreate"},"name":"varlibcontainerd"},{"hostPath":{"path":"/","type":""},"name":"roots"},{"hostPath":{"path":"/tmp","type":""},"name":"rootstmp"},{"hostPath":{"path":"/mnt/paas/runtime","type":"DirectoryOrCreate"},"name":"mntpaasruntime"},{"hostPath":{"path":"/var/paas/log-agent/fluent-bit","type":"DirectoryOrCreate"},"name":"fluentbitdbfile"},{"hostPath":{"path":"/var/paas","type":"Directory"},"name":"varpaas"},{"hostPath":{"path":"/var/paas/sys/log","type":"Directory"},"name":"varpaassyslog"},{"hostPath":{"path":"/var/paas/srv/kubernetes/root.key","type":""},"name":"rootkey"},{"hostPath":{"path":"/var/paas/srv/kubernetes/common_shared.key","type":""},"name":"commonsharedkey"},{"configMap":{"defaultMode":416,"name":"log-agent-fluent-bit-config"},"name":"config"},{"name":"identitytoken","projected":{"defaultMode":384,"sources":[{"serviceAccountToken":{"audience":"https://kubernetes.default.svc.cluster.local","expirationSeconds":7200,"path":"kubelet_token"}}]}},{"name":"paas-elb","secret":{"defaultMode":384,"secretName":"paas.elb"}},{"configMap":{"defaultMode":416,"items":[{"key":"plugins.conf","path":"plugins.conf"}],"name":"log-agent-fluent-bit-config-service"},"name":"plugins-conf"},{"name":"cert","secret":{"defaultMode":384,"items":[{"key":"caCert","path":"caCert"},{"key":"serverCert","path":"serverCert"},{"key":"serverKey","path":"serverKey"}],"secretName":"log-agent-ca-secret"}},{"name":"kube-api-access-kzz4v","projected":{"defaultMode":420,"sources":[{"serviceAccountToken":{"expirationSeconds":3607,"path":"token"}},{"configMap":{"items":[{"key":"ca.crt","path":"ca.crt"}],"name":"kube-root-ca.crt"}},{"downwardAPI":{"items":[{"fieldRef":{"apiVersion":"v1","fieldPath":"metadata.namespace"},"path":"namespace"}]}}]}}]},"status":{"conditions":[{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:28:00Z","status":"True","type":"PodReadyToStartContainers"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:28:00Z","status":"True","type":"Initialized"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:28:02Z","status":"True","type":"Ready"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:28:02Z","status":"True","type":"ContainersReady"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:26:53Z","status":"True","type":"PodScheduled"}],"containerStatuses":[{"containerID":"containerd://4ee20375c4c910ed447f0b4eedad6348cb57378f2743db7d62a7bb2c5b3c2400","image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/log-config:1.7.3","imageID":"swr.tr-west-1.myhuaweicloud.com/hwofficial/log-config@sha256:9b867f6674c615fbbebe273be60431a8776888c99499177cd1bd15e709f2512f","lastState":{},"name":"cop-logs","ready":true,"restartCount":0,"started":true,"state":{"running":{"startedAt":"2025-08-01T10:28:01Z"}},"volumeMounts":[{"mountPath":"/var/paas/token","name":"identitytoken","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/etc/localtime","name":"localtime","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/run/containerd","name":"runcontainerd","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/log","name":"varlog","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/lib/docker","name":"varlibdocker","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/lib/containerd","name":"varlibcontainerd","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/log/containers-symlinks","name":"symlinks"},{"mountPath":"/mnt/paas/kubernetes/kubelet","name":"kubeletrootdir","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/roots/tmp","name":"rootstmp","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/roots","name":"roots","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/mnt/paas/runtime","name":"mntpaasruntime","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/etc/cipher/root.key","name":"rootkey","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/etc/cipher/common_shared.key","name":"commonsharedkey","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-kzz4v","readOnly":true,"recursiveReadOnly":"Disabled"}]},{"containerID":"containerd://82956efc2506a1ea5914ca220aa7a6c3360f2910a55f6cc2065978b0dadccd10","image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3","imageID":"swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit@sha256:6316ae5cf2277f97e36e810c2837cd587654f1c213e8fca9e2a157400379a92c","lastState":{},"name":"fluent-bit","ready":true,"restartCount":0,"started":true,"state":{"running":{"startedAt":"2025-08-01T10:28:01Z"}},"volumeMounts":[{"mountPath":"/etc/localtime","name":"localtime","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/log","name":"varlog","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/paas/sys/log","name":"varpaassyslog"},{"mountPath":"/var/lib/docker","name":"varlibdocker","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/lib/containerd","name":"varlibcontainerd","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/log/containers-symlinks","name":"symlinks","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/mnt/paas/kubernetes/kubelet","name":"kubeletrootdir","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/fluent-bit/etc","name":"config","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/etc/cipher/root.key","name":"rootkey","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/etc/cipher/common_shared.key","name":"commonsharedkey","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/fluent-bit/credential","name":"paas-elb","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/fluent-bit/etc/plugins","name":"plugins-conf","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/paas/cert","name":"cert","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/db","name":"fluentbitdbfile"},{"mountPath":"/var/roots","name":"roots","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/roots/tmp","name":"rootstmp","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/mnt/paas/runtime","name":"mntpaasruntime","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-kzz4v","readOnly":true,"recursiveReadOnly":"Disabled"}]}],"hostIP":"192.168.0.108","hostIPs":[{"ip":"192.168.0.108"}],"initContainerStatuses":[{"containerID":"containerd://373f01260b8c4d7fc016e66fc166cdee86a452709a7ead508d71dfaf2fc4990f","image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3","imageID":"swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit@sha256:6316ae5cf2277f97e36e810c2837cd587654f1c213e8fca9e2a157400379a92c","lastState":{},"name":"init-fluent-bit","ready":true,"restartCount":0,"started":false,"state":{"terminated":{"containerID":"containerd://373f01260b8c4d7fc016e66fc166cdee86a452709a7ead508d71dfaf2fc4990f","exitCode":0,"finishedAt":"2025-08-01T10:27:59Z","reason":"Completed","startedAt":"2025-08-01T10:27:59Z"}},"volumeMounts":[{"mountPath":"/var/paas","name":"varpaas"},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-kzz4v","readOnly":true,"recursiveReadOnly":"Disabled"}]}],"phase":"Running","podIP":"10.0.0.140","podIPs":[{"ip":"10.0.0.140"}],"qosClass":"Burstable","startTime":"2025-08-01T10:26:54Z"}}
+    prometheus.io/path: /api/v2/metrics/prometheus
+    prometheus.io/port: "2020"
+    prometheus.io/scheme: http
+    prometheus.io/scrape: "true"
+  creationTimestamp: "2025-08-01T10:26:53Z"
+  generateName: log-agent-fluent-bit-
+  labels:
+    app: log-agent-fluent-bit
+    controller-revision-hash: 6fb4cb9c64
+    pod-template-generation: "1"
+    release: cceaddon-log-agent
+  name: log-agent-fluent-bit-j7pxd
+  namespace: monitoring
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: DaemonSet
+    name: log-agent-fluent-bit
+    uid: f081c975-d472-49f5-9c90-15ae39251aa9
+  resourceVersion: "211432"
+  uid: 7be65f6d-0032-46f4-89fa-829c4297cb99
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchFields:
+          - key: metadata.name
+            operator: In
+            values:
+            - 192.168.0.108
+  containers:
+  - args:
+    - --kubelet-token-path=/var/paas/token/kubelet_token
+    - --symlink-with-lts=true
+    env:
+    - name: NODE_IP
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.hostIP
+    - name: APP_NAME
+      value: CCE
+    - name: PAAS_CRYPTO_PATH
+      value: /etc/cipher
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/log-config:1.7.3
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      exec:
+        command:
+        - /bin/bash
+        - -c
+        - component_status=$(ps -ef | grep /usr/bin/log-config | grep -v grep | wc
+          -l); if [ "$component_status" != "1" ]; then echo "cop-logs running error";
+          exit 1; fi
+      failureThreshold: 3
+      initialDelaySeconds: 20
+      periodSeconds: 20
+      successThreshold: 1
+      timeoutSeconds: 10
+    name: cop-logs
+    resources:
+      limits:
+        cpu: "1"
+        memory: 1Gi
+      requests:
+        cpu: 100m
+        memory: 100Mi
+    securityContext:
+      capabilities:
+        add:
+        - DAC_OVERRIDE
+        - FOWNER
+        - DAC_READ_SEARCH
+        - SYS_PTRACE
+      readOnlyRootFilesystem: true
+      runAsGroup: 10000
+      runAsUser: 10000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/paas/token
+      name: identitytoken
+      readOnly: true
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+    - mountPath: /run/containerd
+      mountPropagation: HostToContainer
+      name: runcontainerd
+      readOnly: true
+    - mountPath: /var/log
+      mountPropagation: HostToContainer
+      name: varlog
+      readOnly: true
+    - mountPath: /var/lib/docker
+      mountPropagation: HostToContainer
+      name: varlibdocker
+      readOnly: true
+    - mountPath: /var/lib/containerd
+      mountPropagation: HostToContainer
+      name: varlibcontainerd
+      readOnly: true
+    - mountPath: /var/log/containers-symlinks
+      name: symlinks
+    - mountPath: /mnt/paas/kubernetes/kubelet
+      mountPropagation: HostToContainer
+      name: kubeletrootdir
+      readOnly: true
+    - mountPath: /var/roots/tmp
+      mountPropagation: HostToContainer
+      name: rootstmp
+      readOnly: true
+    - mountPath: /var/roots
+      mountPropagation: HostToContainer
+      name: roots
+      readOnly: true
+    - mountPath: /mnt/paas/runtime
+      mountPropagation: HostToContainer
+      name: mntpaasruntime
+      readOnly: true
+    - mountPath: /etc/cipher/root.key
+      name: rootkey
+      readOnly: true
+    - mountPath: /etc/cipher/common_shared.key
+      name: commonsharedkey
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-kzz4v
+      readOnly: true
+  - command:
+    - /bin/bash
+    - -c
+    - /fluent-bit/bin/fluent-watcher
+    env:
+    - name: POD_IP
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.podIP
+    - name: NODE_IP
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.hostIP
+    - name: KUBELET_PORT
+      value: "10250"
+    - name: CLUSTER_ID
+      value: 6203370f-6eb3-11f0-81dd-0255ac10003e
+    - name: CLUSTER_NAME
+      value: kubemigrate
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 3
+      initialDelaySeconds: 20
+      periodSeconds: 20
+      successThreshold: 1
+      tcpSocket:
+        port: 2020
+      timeoutSeconds: 10
+    name: fluent-bit
+    ports:
+    - containerPort: 2020
+      name: httpserver
+      protocol: TCP
+    - containerPort: 2021
+      name: metric-port
+      protocol: TCP
+    resources:
+      limits:
+        cpu: "2"
+        memory: 2Gi
+      requests:
+        cpu: 100m
+        memory: 200Mi
+    securityContext:
+      capabilities:
+        add:
+        - DAC_OVERRIDE
+        - FOWNER
+        - DAC_READ_SEARCH
+        - SYS_PTRACE
+      readOnlyRootFilesystem: true
+      runAsGroup: 10000
+      runAsUser: 10000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+    - mountPath: /var/log
+      mountPropagation: HostToContainer
+      name: varlog
+      readOnly: true
+    - mountPath: /var/paas/sys/log
+      mountPropagation: HostToContainer
+      name: varpaassyslog
+    - mountPath: /var/lib/docker
+      mountPropagation: HostToContainer
+      name: varlibdocker
+      readOnly: true
+    - mountPath: /var/lib/containerd
+      mountPropagation: HostToContainer
+      name: varlibcontainerd
+      readOnly: true
+    - mountPath: /var/log/containers-symlinks
+      name: symlinks
+      readOnly: true
+    - mountPath: /mnt/paas/kubernetes/kubelet
+      mountPropagation: HostToContainer
+      name: kubeletrootdir
+      readOnly: true
+    - mountPath: /fluent-bit/etc
+      name: config
+      readOnly: true
+    - mountPath: /etc/cipher/root.key
+      name: rootkey
+      readOnly: true
+    - mountPath: /etc/cipher/common_shared.key
+      name: commonsharedkey
+      readOnly: true
+    - mountPath: /fluent-bit/credential
+      name: paas-elb
+      readOnly: true
+    - mountPath: /fluent-bit/etc/plugins
+      name: plugins-conf
+      readOnly: true
+    - mountPath: /var/paas/cert
+      name: cert
+      readOnly: true
+    - mountPath: /db
+      name: fluentbitdbfile
+    - mountPath: /var/roots
+      mountPropagation: HostToContainer
+      name: roots
+      readOnly: true
+    - mountPath: /var/roots/tmp
+      mountPropagation: HostToContainer
+      name: rootstmp
+      readOnly: true
+    - mountPath: /mnt/paas/runtime
+      mountPropagation: HostToContainer
+      name: mntpaasruntime
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-kzz4v
+      readOnly: true
+  dnsConfig:
+    options:
+    - name: single-request-reopen
+      value: ""
+    - name: timeout
+      value: "2"
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  imagePullSecrets:
+  - name: default-secret
+  initContainers:
+  - command:
+    - /bin/sh
+    - -c
+    - mkdir -p /var/paas/log-agent/fluent-bit && chmod -R 750 /var/paas/log-agent
+      && chown -R 10000:10000 /var/paas/log-agent && mkdir -p /var/paas/sys/log/fluent-bit-buffers
+      && chmod -R 750 /var/paas/sys/log/fluent-bit-buffers && chown -R 10000:10000
+      /var/paas/sys/log/fluent-bit-buffers
+    env:
+    - name: POD_IP
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.podIP
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3
+    imagePullPolicy: IfNotPresent
+    name: init-fluent-bit
+    resources:
+      limits:
+        cpu: 100m
+        memory: 100Mi
+      requests:
+        cpu: 50m
+        memory: 50Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/paas
+      name: varpaas
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-kzz4v
+      readOnly: true
+  nodeName: 192.168.0.108
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000000000
+  priorityClassName: system-cluster-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 10000
+  serviceAccount: log-agent-serviceaccount
+  serviceAccountName: log-agent-serviceaccount
+  terminationGracePeriodSeconds: 10
+  tolerations:
+  - operator: Exists
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/disk-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/pid-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/unschedulable
+    operator: Exists
+  volumes:
+  - hostPath:
+      path: /etc/localtime
+      type: ""
+    name: localtime
+  - hostPath:
+      path: /run/containerd
+      type: ""
+    name: runcontainerd
+  - hostPath:
+      path: /var/log/containers-symlinks
+      type: DirectoryOrCreate
+    name: symlinks
+  - hostPath:
+      path: /mnt/paas/kubernetes/kubelet
+      type: ""
+    name: kubeletrootdir
+  - hostPath:
+      path: /var/log
+      type: ""
+    name: varlog
+  - hostPath:
+      path: /var/lib/docker
+      type: ""
+    name: varlibdocker
+  - hostPath:
+      path: /var/lib/containerd
+      type: DirectoryOrCreate
+    name: varlibcontainerd
+  - hostPath:
+      path: /
+      type: ""
+    name: roots
+  - hostPath:
+      path: /tmp
+      type: ""
+    name: rootstmp
+  - hostPath:
+      path: /mnt/paas/runtime
+      type: DirectoryOrCreate
+    name: mntpaasruntime
+  - hostPath:
+      path: /var/paas/log-agent/fluent-bit
+      type: DirectoryOrCreate
+    name: fluentbitdbfile
+  - hostPath:
+      path: /var/paas
+      type: Directory
+    name: varpaas
+  - hostPath:
+      path: /var/paas/sys/log
+      type: Directory
+    name: varpaassyslog
+  - hostPath:
+      path: /var/paas/srv/kubernetes/root.key
+      type: ""
+    name: rootkey
+  - hostPath:
+      path: /var/paas/srv/kubernetes/common_shared.key
+      type: ""
+    name: commonsharedkey
+  - configMap:
+      defaultMode: 416
+      name: log-agent-fluent-bit-config
+    name: config
+  - name: identitytoken
+    projected:
+      defaultMode: 384
+      sources:
+      - serviceAccountToken:
+          audience: https://kubernetes.default.svc.cluster.local
+          expirationSeconds: 7200
+          path: kubelet_token
+  - name: paas-elb
+    secret:
+      defaultMode: 384
+      secretName: paas.elb
+  - configMap:
+      defaultMode: 416
+      items:
+      - key: plugins.conf
+        path: plugins.conf
+      name: log-agent-fluent-bit-config-service
+    name: plugins-conf
+  - name: cert
+    secret:
+      defaultMode: 384
+      items:
+      - key: caCert
+        path: caCert
+      - key: serverCert
+        path: serverCert
+      - key: serverKey
+        path: serverKey
+      secretName: log-agent-ca-secret
+  - name: kube-api-access-kzz4v
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:06Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-01T10:28:00Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:07Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:07Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-01T10:26:53Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://cd6689e7179495f31d5542cce517d726a35e290e459580400714ba18111bb4e3
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/log-config:1.7.3
+    imageID: swr.tr-west-1.myhuaweicloud.com/hwofficial/log-config@sha256:9b867f6674c615fbbebe273be60431a8776888c99499177cd1bd15e709f2512f
+    lastState:
+      terminated:
+        containerID: containerd://68f83b344b3c1a6fb6b22c8ecc9effaf37c9ebc928a2c9d50fca0c983340e3b6
+        exitCode: 255
+        finishedAt: "2025-08-06T05:36:08Z"
+        reason: Unknown
+        startedAt: "2025-08-05T07:38:33Z"
+    name: cop-logs
+    ready: true
+    restartCount: 9
+    started: true
+    state:
+      running:
+        startedAt: "2025-08-06T05:37:06Z"
+    volumeMounts:
+    - mountPath: /var/paas/token
+      name: identitytoken
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /run/containerd
+      name: runcontainerd
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/log
+      name: varlog
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/lib/docker
+      name: varlibdocker
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/lib/containerd
+      name: varlibcontainerd
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/log/containers-symlinks
+      name: symlinks
+    - mountPath: /mnt/paas/kubernetes/kubelet
+      name: kubeletrootdir
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/roots/tmp
+      name: rootstmp
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/roots
+      name: roots
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /mnt/paas/runtime
+      name: mntpaasruntime
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /etc/cipher/root.key
+      name: rootkey
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /etc/cipher/common_shared.key
+      name: commonsharedkey
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-kzz4v
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - containerID: containerd://3faadaf81355fed9dfebd2e44a95ffa47135af9eedca5a32f8606a9e1ffeb929
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3
+    imageID: swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit@sha256:6316ae5cf2277f97e36e810c2837cd587654f1c213e8fca9e2a157400379a92c
+    lastState:
+      terminated:
+        containerID: containerd://c6a52e3fc212599439f9fef18346f0bf33b76f15583ea6fa5df9fb7654ea77fd
+        exitCode: 255
+        finishedAt: "2025-08-06T05:36:08Z"
+        reason: Unknown
+        startedAt: "2025-08-05T07:38:34Z"
+    name: fluent-bit
+    ready: true
+    restartCount: 8
+    started: true
+    state:
+      running:
+        startedAt: "2025-08-06T05:37:07Z"
+    volumeMounts:
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/log
+      name: varlog
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/paas/sys/log
+      name: varpaassyslog
+    - mountPath: /var/lib/docker
+      name: varlibdocker
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/lib/containerd
+      name: varlibcontainerd
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/log/containers-symlinks
+      name: symlinks
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /mnt/paas/kubernetes/kubelet
+      name: kubeletrootdir
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /fluent-bit/etc
+      name: config
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /etc/cipher/root.key
+      name: rootkey
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /etc/cipher/common_shared.key
+      name: commonsharedkey
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /fluent-bit/credential
+      name: paas-elb
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /fluent-bit/etc/plugins
+      name: plugins-conf
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/paas/cert
+      name: cert
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /db
+      name: fluentbitdbfile
+    - mountPath: /var/roots
+      name: roots
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/roots/tmp
+      name: rootstmp
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /mnt/paas/runtime
+      name: mntpaasruntime
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-kzz4v
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.0.108
+  hostIPs:
+  - ip: 192.168.0.108
+  initContainerStatuses:
+  - containerID: containerd://c3ab99220992d8ed9a8c94dbcec5835dafe6fbf532b648dcec808da840f4119c
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit:1.7.3
+    imageID: swr.tr-west-1.myhuaweicloud.com/hwofficial/fluent-bit@sha256:6316ae5cf2277f97e36e810c2837cd587654f1c213e8fca9e2a157400379a92c
+    lastState: {}
+    name: init-fluent-bit
+    ready: true
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: containerd://c3ab99220992d8ed9a8c94dbcec5835dafe6fbf532b648dcec808da840f4119c
+        exitCode: 0
+        finishedAt: "2025-08-06T05:37:06Z"
+        reason: Completed
+        startedAt: "2025-08-06T05:37:06Z"
+    volumeMounts:
+    - mountPath: /var/paas
+      name: varpaas
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-kzz4v
+      readOnly: true
+      recursiveReadOnly: Disabled
+  phase: Running
+  podIP: 10.0.0.148
+  podIPs:
+  - ip: 10.0.0.148
+  qosClass: Burstable
+  startTime: "2025-08-01T10:26:54Z"

@@ -1,0 +1,173 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2025-08-01T20:08:38Z"
+  generateName: recommendationservice-fc699875f-
+  labels:
+    app: recommendationservice
+    pod-template-hash: fc699875f
+  name: recommendationservice-fc699875f-4xpqq
+  namespace: demo-app
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: recommendationservice-fc699875f
+    uid: 154d74a6-225e-4414-bc83-fe01f3745c82
+  resourceVersion: "211525"
+  uid: 2d22af67-3761-4383-a5e1-b66ca4c17452
+spec:
+  containers:
+  - env:
+    - name: PORT
+      value: "8080"
+    - name: PRODUCT_CATALOG_SERVICE_ADDR
+      value: productcatalogservice:3550
+    - name: DISABLE_PROFILER
+      value: "1"
+    image: swr.tr-west-1.myhuaweicloud.com/cce-training/recommendationservice:latest
+    imagePullPolicy: Always
+    livenessProbe:
+      failureThreshold: 3
+      grpc:
+        port: 8080
+        service: ""
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 1
+    name: server
+    ports:
+    - containerPort: 8080
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      grpc:
+        port: 8080
+        service: ""
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 1
+    resources:
+      limits:
+        cpu: 200m
+        memory: 450Mi
+      requests:
+        cpu: 100m
+        memory: 220Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-fm999
+      readOnly: true
+  dnsConfig:
+    options:
+    - name: single-request-reopen
+      value: ""
+    - name: timeout
+      value: "2"
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: 192.168.0.108
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 5
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-fm999
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:06Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-04T08:26:06Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:13Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:37:13Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-04T08:26:06Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://a61ac67f56239b1ebbabae546df26570b078947ec2d57a2f615799bd356f7ca6
+    image: swr.tr-west-1.myhuaweicloud.com/cce-training/recommendationservice:latest
+    imageID: swr.tr-west-1.myhuaweicloud.com/cce-training/recommendationservice@sha256:6914bf858821f7f088ca7c76f9c484e0fe3eaafa1c099793a53fb813361a2572
+    lastState:
+      terminated:
+        containerID: containerd://b0e16292ed6eb4f1f910179238b7cc06bb370a7be35396fee8946e804e498c9c
+        exitCode: 255
+        finishedAt: "2025-08-06T05:36:08Z"
+        reason: Unknown
+        startedAt: "2025-08-05T07:38:32Z"
+    name: server
+    ready: true
+    restartCount: 4
+    started: true
+    state:
+      running:
+        startedAt: "2025-08-06T05:37:05Z"
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-fm999
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.0.108
+  hostIPs:
+  - ip: 192.168.0.108
+  phase: Running
+  podIP: 10.0.0.138
+  podIPs:
+  - ip: 10.0.0.138
+  qosClass: Burstable
+  startTime: "2025-08-04T08:26:06Z"

@@ -1,0 +1,168 @@
+apiVersion: v1
+data:
+  npc-config.yaml: |
+    maxTaintedNode: 1
+    nodeConditionToTaint:
+      - condition:
+          type: CNIProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: CRIProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: ConntrackFullProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: DiskHung
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: DiskProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: DiskReadonly
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: DiskSlow
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: EmptyDirVolumeGroupStatusError
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: FDProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: FrequentContainerdRestart
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: FrequentDockerRestart
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: FrequentKubeletRestart
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: KUBELETProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: KUBEPROXYProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: LocalPvVolumeGroupStatusError
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: MemoryProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: MountPointProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: NTPProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: PIDProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: ProcessD
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: ProcessZ
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: ResolvConfFileProblem
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: ScheduledEvent
+          status: "True"
+        taint:
+          effect: Info
+        enable: true
+      - condition:
+          type: SpotPriceNodeReclaimNotification
+          status: "True"
+        taint:
+          effect: NoExecute
+        maxTaintedNode: 100%
+        enable: true
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"npc-config.yaml":"maxTaintedNode: 1\nnodeConditionToTaint:\n  - condition:\n      type: CNIProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: CRIProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: ConntrackFullProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: DiskHung\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: DiskProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: DiskReadonly\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: DiskSlow\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: EmptyDirVolumeGroupStatusError\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: FDProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: FrequentContainerdRestart\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: FrequentDockerRestart\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: FrequentKubeletRestart\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: KUBELETProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: KUBEPROXYProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: LocalPvVolumeGroupStatusError\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: MemoryProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: MountPointProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: NTPProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: PIDProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: ProcessD\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: ProcessZ\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: ResolvConfFileProblem\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: ScheduledEvent\n      status: \"True\"\n    taint:\n      effect: Info\n    enable: true\n  - condition:\n      type: SpotPriceNodeReclaimNotification\n      status: \"True\"\n    taint:\n      effect: NoExecute\n    maxTaintedNode: 100%\n    enable: true\n"},"kind":"ConfigMap","metadata":{"annotations":{"meta.helm.sh/release-name":"cceaddon-npd","meta.helm.sh/release-namespace":"kube-system"},"creationTimestamp":"2025-08-01T08:45:38Z","labels":{"app.kubernetes.io/instance":"cceaddon-npd","app.kubernetes.io/managed-by":"Helm","app.kubernetes.io/name":"npd","helm.sh/chart":"npd-1.19.20","release":"cceaddon-npd"},"name":"cceaddon-npc-config","namespace":"kube-system","resourceVersion":"619","uid":"17a1d35d-e509-40f3-8443-238be3dfbec5"}}
+    meta.helm.sh/release-name: cceaddon-npd
+    meta.helm.sh/release-namespace: kube-system
+  creationTimestamp: "2025-08-01T08:45:38Z"
+  labels:
+    app.kubernetes.io/instance: cceaddon-npd
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: npd
+    helm.sh/chart: npd-1.19.20
+    release: cceaddon-npd
+  name: cceaddon-npc-config
+  namespace: kube-system
+  resourceVersion: "86411"
+  uid: 17a1d35d-e509-40f3-8443-238be3dfbec5

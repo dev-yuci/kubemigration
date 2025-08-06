@@ -1,0 +1,271 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{"prometheus.io/port":"9253","prometheus.io/scrape":"true"},"creationTimestamp":"2025-08-01T10:27:04Z","generateName":"node-local-dns-","labels":{"controller-revision-hash":"fb77545c4","k8s-app":"node-local-dns","pod-template-generation":"1","release":"cceaddon-node-local-dns"},"name":"node-local-dns-rrvsm","namespace":"kube-system","ownerReferences":[{"apiVersion":"apps/v1","blockOwnerDeletion":true,"controller":true,"kind":"DaemonSet","name":"node-local-dns","uid":"ca0a733d-b739-4aba-a261-7872c513637f"}],"resourceVersion":"23552","uid":"019b3ad5-2524-4f9d-997f-a1e8b408d2d9"},"spec":{"affinity":{"nodeAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":{"nodeSelectorTerms":[{"matchFields":[{"key":"metadata.name","operator":"In","values":["192.168.0.35"]}]}]}}},"containers":[{"args":["-localip","169.254.20.10","-upstreamsvc","coredns","-skipteardown=true","-conf","/etc/corefile-path/Corefile"],"image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/k8s-dns-node-cache:1.23.1","imagePullPolicy":"Always","lifecycle":{"preStop":{"exec":{"command":["sleep","30"]}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"host":"169.254.20.10","path":"/health","port":8080,"scheme":"HTTP"},"initialDelaySeconds":60,"periodSeconds":10,"successThreshold":1,"timeoutSeconds":5},"name":"node-cache","ports":[{"containerPort":9253,"hostPort":9253,"name":"metrics","protocol":"TCP"},{"containerPort":53,"hostPort":53,"name":"dns","protocol":"UDP"},{"containerPort":53,"hostPort":53,"name":"dns-tcp","protocol":"TCP"}],"readinessProbe":{"failureThreshold":3,"httpGet":{"host":"169.254.20.10","path":"/health","port":8080,"scheme":"HTTP"},"initialDelaySeconds":10,"periodSeconds":5,"successThreshold":1,"timeoutSeconds":3},"resources":{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"25m","memory":"5Mi"}},"securityContext":{"privileged":true,"seccompProfile":{"type":"RuntimeDefault"}},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File","volumeMounts":[{"mountPath":"/etc/corefile-path","name":"corefile-path"},{"mountPath":"/run/xtables.lock","name":"xtables-lock"},{"mountPath":"/etc/kube-dns","name":"kube-dns-config"},{"mountPath":"/etc/coredns","name":"config-volume"},{"mountPath":"/etc/localtime","name":"localtime","readOnly":true},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-fk5w7","readOnly":true}]}],"dnsConfig":{"options":[{"name":"single-request-reopen","value":""},{"name":"timeout","value":"2"}]},"dnsPolicy":"Default","enableServiceLinks":true,"hostNetwork":true,"nodeName":"192.168.0.35","preemptionPolicy":"PreemptLowerPriority","priority":2000001000,"priorityClassName":"system-node-critical","restartPolicy":"Always","schedulerName":"default-scheduler","securityContext":{},"serviceAccount":"node-local-dns","serviceAccountName":"node-local-dns","terminationGracePeriodSeconds":30,"tolerations":[{"key":"CriticalAddonsOnly","operator":"Exists"},{"effect":"NoExecute","operator":"Exists"},{"effect":"NoSchedule","operator":"Exists"},{"effect":"NoExecute","key":"node.kubernetes.io/not-ready","operator":"Exists"},{"effect":"NoExecute","key":"node.kubernetes.io/unreachable","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/disk-pressure","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/memory-pressure","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/pid-pressure","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/unschedulable","operator":"Exists"},{"effect":"NoSchedule","key":"node.kubernetes.io/network-unavailable","operator":"Exists"}],"volumes":[{"emptyDir":{},"name":"corefile-path"},{"hostPath":{"path":"/run/xtables.lock","type":"FileOrCreate"},"name":"xtables-lock"},{"hostPath":{"path":"/etc/localtime","type":"File"},"name":"localtime"},{"configMap":{"defaultMode":420,"name":"kube-dns","optional":true},"name":"kube-dns-config"},{"configMap":{"defaultMode":420,"items":[{"key":"Corefile","path":"Corefile.base"}],"name":"node-local-dns"},"name":"config-volume"},{"name":"kube-api-access-fk5w7","projected":{"defaultMode":420,"sources":[{"serviceAccountToken":{"expirationSeconds":3607,"path":"token"}},{"configMap":{"items":[{"key":"ca.crt","path":"ca.crt"}],"name":"kube-root-ca.crt"}},{"downwardAPI":{"items":[{"fieldRef":{"apiVersion":"v1","fieldPath":"metadata.namespace"},"path":"namespace"}]}}]}}]},"status":{"conditions":[{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:27:11Z","status":"True","type":"PodReadyToStartContainers"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:27:04Z","status":"True","type":"Initialized"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:27:21Z","status":"True","type":"Ready"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:27:21Z","status":"True","type":"ContainersReady"},{"lastProbeTime":null,"lastTransitionTime":"2025-08-01T10:27:04Z","status":"True","type":"PodScheduled"}],"containerStatuses":[{"containerID":"containerd://26938d540943c9814b2124d38e4ce05078a3d8e267a9a1198fa7aa899fa08905","image":"swr.tr-west-1.myhuaweicloud.com/hwofficial/k8s-dns-node-cache:1.23.1","imageID":"swr.tr-west-1.myhuaweicloud.com/hwofficial/k8s-dns-node-cache@sha256:aad3d23f778746562678efea1a454abd5925706fd7539ffc8a83434a012ee796","lastState":{},"name":"node-cache","ready":true,"restartCount":0,"started":true,"state":{"running":{"startedAt":"2025-08-01T10:27:10Z"}},"volumeMounts":[{"mountPath":"/etc/corefile-path","name":"corefile-path"},{"mountPath":"/run/xtables.lock","name":"xtables-lock"},{"mountPath":"/etc/kube-dns","name":"kube-dns-config"},{"mountPath":"/etc/coredns","name":"config-volume"},{"mountPath":"/etc/localtime","name":"localtime","readOnly":true,"recursiveReadOnly":"Disabled"},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-fk5w7","readOnly":true,"recursiveReadOnly":"Disabled"}]}],"hostIP":"192.168.0.35","hostIPs":[{"ip":"192.168.0.35"}],"phase":"Running","podIP":"192.168.0.35","podIPs":[{"ip":"192.168.0.35"}],"qosClass":"Burstable","startTime":"2025-08-01T10:27:04Z"}}
+    prometheus.io/port: "9253"
+    prometheus.io/scrape: "true"
+  creationTimestamp: "2025-08-01T10:27:04Z"
+  generateName: node-local-dns-
+  labels:
+    controller-revision-hash: fb77545c4
+    k8s-app: node-local-dns
+    pod-template-generation: "1"
+    release: cceaddon-node-local-dns
+  name: node-local-dns-rrvsm
+  namespace: kube-system
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: DaemonSet
+    name: node-local-dns
+    uid: ca0a733d-b739-4aba-a261-7872c513637f
+  resourceVersion: "211143"
+  uid: 019b3ad5-2524-4f9d-997f-a1e8b408d2d9
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchFields:
+          - key: metadata.name
+            operator: In
+            values:
+            - 192.168.0.35
+  containers:
+  - args:
+    - -localip
+    - 169.254.20.10
+    - -upstreamsvc
+    - coredns
+    - -skipteardown=true
+    - -conf
+    - /etc/corefile-path/Corefile
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/k8s-dns-node-cache:1.23.1
+    imagePullPolicy: Always
+    lifecycle:
+      preStop:
+        exec:
+          command:
+          - sleep
+          - "30"
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        host: 169.254.20.10
+        path: /health
+        port: 8080
+        scheme: HTTP
+      initialDelaySeconds: 60
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 5
+    name: node-cache
+    ports:
+    - containerPort: 9253
+      hostPort: 9253
+      name: metrics
+      protocol: TCP
+    - containerPort: 53
+      hostPort: 53
+      name: dns
+      protocol: UDP
+    - containerPort: 53
+      hostPort: 53
+      name: dns-tcp
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        host: 169.254.20.10
+        path: /health
+        port: 8080
+        scheme: HTTP
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 3
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 25m
+        memory: 5Mi
+    securityContext:
+      privileged: true
+      seccompProfile:
+        type: RuntimeDefault
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/corefile-path
+      name: corefile-path
+    - mountPath: /run/xtables.lock
+      name: xtables-lock
+    - mountPath: /etc/kube-dns
+      name: kube-dns-config
+    - mountPath: /etc/coredns
+      name: config-volume
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-fk5w7
+      readOnly: true
+  dnsConfig:
+    options:
+    - name: single-request-reopen
+      value: ""
+    - name: timeout
+      value: "2"
+  dnsPolicy: Default
+  enableServiceLinks: true
+  hostNetwork: true
+  nodeName: 192.168.0.35
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000001000
+  priorityClassName: system-node-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: node-local-dns
+  serviceAccountName: node-local-dns
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - key: CriticalAddonsOnly
+    operator: Exists
+  - effect: NoExecute
+    operator: Exists
+  - effect: NoSchedule
+    operator: Exists
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/disk-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/pid-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/unschedulable
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/network-unavailable
+    operator: Exists
+  volumes:
+  - emptyDir: {}
+    name: corefile-path
+  - hostPath:
+      path: /run/xtables.lock
+      type: FileOrCreate
+    name: xtables-lock
+  - hostPath:
+      path: /etc/localtime
+      type: File
+    name: localtime
+  - configMap:
+      defaultMode: 420
+      name: kube-dns
+      optional: true
+    name: kube-dns-config
+  - configMap:
+      defaultMode: 420
+      items:
+      - key: Corefile
+        path: Corefile.base
+      name: node-local-dns
+    name: config-volume
+  - name: kube-api-access-fk5w7
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:36:49Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-01T10:27:04Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:36:50Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-06T05:36:50Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-01T10:27:04Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://8f0b69922021a6644f786f4d6257adc0b711948c2bf979174cf0ee0bb3312b8e
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/k8s-dns-node-cache:1.23.1
+    imageID: swr.tr-west-1.myhuaweicloud.com/hwofficial/k8s-dns-node-cache@sha256:aad3d23f778746562678efea1a454abd5925706fd7539ffc8a83434a012ee796
+    lastState:
+      terminated:
+        containerID: containerd://b51c0d8bf816c1298f9fef357929b6d37abfce3eccb0d78a99086f607a229739
+        exitCode: 255
+        finishedAt: "2025-08-06T05:36:07Z"
+        reason: Unknown
+        startedAt: "2025-08-05T07:38:18Z"
+    name: node-cache
+    ready: true
+    restartCount: 8
+    started: true
+    state:
+      running:
+        startedAt: "2025-08-06T05:36:48Z"
+    volumeMounts:
+    - mountPath: /etc/corefile-path
+      name: corefile-path
+    - mountPath: /run/xtables.lock
+      name: xtables-lock
+    - mountPath: /etc/kube-dns
+      name: kube-dns-config
+    - mountPath: /etc/coredns
+      name: config-volume
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-fk5w7
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.0.35
+  hostIPs:
+  - ip: 192.168.0.35
+  phase: Running
+  podIP: 192.168.0.35
+  podIPs:
+  - ip: 192.168.0.35
+  qosClass: Burstable
+  startTime: "2025-08-01T10:27:04Z"
