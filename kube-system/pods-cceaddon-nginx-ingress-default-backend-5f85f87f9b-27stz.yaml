@@ -1,0 +1,159 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2025-08-08T07:20:46Z"
+  generateName: cceaddon-nginx-ingress-default-backend-5f85f87f9b-
+  labels:
+    app: nginx-ingress
+    component: default-backend
+    pod-template-hash: 5f85f87f9b
+    release: cceaddon-nginx-ingress
+  name: cceaddon-nginx-ingress-default-backend-5f85f87f9b-27stz
+  namespace: kube-system
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: cceaddon-nginx-ingress-default-backend-5f85f87f9b
+    uid: 76e3a4ec-69f3-4173-97b5-0abceb49c715
+  resourceVersion: "3213"
+  uid: 47608164-5764-4f5f-8d06-24cebd3f22bd
+spec:
+  containers:
+  - image: swr.tr-west-1.myhuaweicloud.com/hwofficial/defaultbackend:1.5
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /healthz
+        port: 8080
+        scheme: HTTP
+      initialDelaySeconds: 30
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 5
+    name: nginx-ingress-default-backend
+    ports:
+    - containerPort: 8080
+      name: http
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 6
+      httpGet:
+        path: /healthz
+        port: 8080
+        scheme: HTTP
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 5
+    resources:
+      limits:
+        cpu: 500m
+        memory: 500Mi
+      requests:
+        cpu: "0"
+        memory: "0"
+    securityContext:
+      runAsUser: 65534
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-8h8rk
+      readOnly: true
+  dnsConfig:
+    options:
+    - name: single-request-reopen
+      value: ""
+    - name: timeout
+      value: "2"
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: 192.168.0.6
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: cceaddon-nginx-ingress
+  serviceAccountName: cceaddon-nginx-ingress
+  terminationGracePeriodSeconds: 60
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 60
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 60
+  volumes:
+  - name: kube-api-access-8h8rk
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:48Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:46Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:48Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:48Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:46Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://e95161e94a06f87f00628b69ac3bf9218ef991629fbc60a60a181aacedc6f52e
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/defaultbackend:1.5
+    imageID: swr.tr-west-1.myhuaweicloud.com/hwofficial/defaultbackend@sha256:45da5e0bd72b794385205dd69d59f92d60a7317a964f288a343fcc69f7dc2663
+    lastState: {}
+    name: nginx-ingress-default-backend
+    ready: true
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2025-08-08T07:20:47Z"
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-8h8rk
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.0.6
+  hostIPs:
+  - ip: 192.168.0.6
+  phase: Running
+  podIP: 192.168.0.20
+  podIPs:
+  - ip: 192.168.0.20
+  qosClass: Burstable
+  startTime: "2025-08-08T07:20:46Z"

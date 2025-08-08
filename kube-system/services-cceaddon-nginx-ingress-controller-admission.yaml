@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: cceaddon-nginx-ingress
+    meta.helm.sh/release-namespace: kube-system
+  creationTimestamp: "2025-08-08T07:20:45Z"
+  labels:
+    app: nginx-ingress-admission
+    app.kubernetes.io/managed-by: Helm
+    chart: nginx-ingress-3.0.34
+    component: controller
+    heritage: Helm
+    release: cceaddon-nginx-ingress
+  name: cceaddon-nginx-ingress-controller-admission
+  namespace: kube-system
+  resourceVersion: "3164"
+  uid: 0b72bafd-17b3-4d86-8644-0b208d2251ff
+spec:
+  clusterIP: 10.247.238.189
+  clusterIPs:
+  - 10.247.238.189
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: https-webhook
+    port: 443
+    protocol: TCP
+    targetPort: webhook
+  selector:
+    app: nginx-ingress
+    component: controller
+    release: cceaddon-nginx-ingress
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

@@ -1,0 +1,330 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2025-08-08T07:20:46Z"
+  generateName: cceaddon-nginx-ingress-controller-77b585474-
+  labels:
+    app: nginx-ingress
+    component: controller
+    metrics: cceaddon-nginx-ingress
+    pod-template-hash: 77b585474
+    release: cceaddon-nginx-ingress
+  name: cceaddon-nginx-ingress-controller-77b585474-89crj
+  namespace: kube-system
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: cceaddon-nginx-ingress-controller-77b585474
+    uid: 9a3e2dd4-4c83-4387-8407-a1325a3b3940
+  resourceVersion: "3361"
+  uid: 3235a264-5394-4fce-b8fe-39835adca11a
+spec:
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+            - key: app
+              operator: In
+              values:
+              - nginx-ingress
+            - key: component
+              operator: In
+              values:
+              - controller
+          topologyKey: topology.kubernetes.io/zone
+        weight: 100
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+          - key: app
+            operator: In
+            values:
+            - nginx-ingress
+          - key: component
+            operator: In
+            values:
+            - controller
+        topologyKey: kubernetes.io/hostname
+  containers:
+  - args:
+    - /nginx-ingress-controller
+    - --default-backend-service=kube-system/cceaddon-nginx-ingress-default-backend
+    - --publish-service=kube-system/cceaddon-nginx-ingress-controller
+    - --election-id=ingress-controller-leader
+    - --ingress-class=nginx
+    - --controller-class=k8s.io/ingress-nginx
+    - --configmap=kube-system/cceaddon-nginx-ingress-controller
+    - --validating-webhook=:8443
+    - --validating-webhook-certificate=/usr/local/certificates/cert
+    - --validating-webhook-key=/usr/local/certificates/key
+    - --exclude-socket-metrics=nginx_ingress_controller_success,nginx_ingress_controller_header_duration_seconds,nginx_ingress_controller_ingress_upstream_latency_seconds
+    env:
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.name
+    - name: POD_NAMESPACE
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.namespace
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/nginx-ingress:v1.11.5
+    imagePullPolicy: IfNotPresent
+    lifecycle:
+      preStop:
+        exec:
+          command:
+          - /bin/sh
+          - -c
+          - sleep 10; /wait-shutdown
+    livenessProbe:
+      failureThreshold: 5
+      httpGet:
+        path: /healthz
+        port: 10254
+        scheme: HTTP
+      initialDelaySeconds: 100
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 1
+    name: nginx-ingress-controller
+    ports:
+    - containerPort: 80
+      name: http
+      protocol: TCP
+    - containerPort: 443
+      name: https
+      protocol: TCP
+    - containerPort: 10254
+      name: metrics
+      protocol: TCP
+    - containerPort: 8443
+      name: webhook
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /healthz
+        port: 10254
+        scheme: HTTP
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 1
+    resources:
+      limits:
+        cpu: "2"
+        memory: 1000Mi
+      requests:
+        cpu: "2"
+        memory: 1000Mi
+    securityContext:
+      capabilities:
+        add:
+        - NET_BIND_SERVICE
+        drop:
+        - ALL
+      runAsUser: 101
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+    - mountPath: /usr/local/certificates/
+      name: webhook-cert
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-f9k8g
+      readOnly: true
+  dnsConfig:
+    options:
+    - name: single-request-reopen
+      value: ""
+    - name: timeout
+      value: "2"
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  initContainers:
+  - command:
+    - sh
+    - -c
+    - |
+      if [ "$POD_IP" != "$HOST_IP" ]; then
+        mount -o remount rw /proc/sys
+        if [ $? -eq 0 ]; then
+          sysctl -w net.core.somaxconn=65535
+          sysctl -w net.ipv4.ip_local_port_range="1024 65535"
+          sysctl -w net.ipv4.tcp_fin_timeout=15
+          sysctl -w net.netfilter.nf_conntrack_tcp_timeout_time_wait=30
+        else
+          echo "Failed to remount /proc/sys as read-write. Skipping sysctl commands."
+        fi
+      fi
+    env:
+    - name: POD_IP
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.podIP
+    - name: HOST_IP
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.hostIP
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/nginx-ingress:v1.11.5
+    imagePullPolicy: IfNotPresent
+    name: setsysctl
+    resources: {}
+    securityContext:
+      capabilities:
+        add:
+        - SYS_ADMIN
+        drop:
+        - ALL
+      runAsGroup: 0
+      runAsUser: 0
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-f9k8g
+      readOnly: true
+  nodeName: 192.168.0.6
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000000000
+  priorityClassName: system-cluster-critical
+  readinessGates:
+  - conditionType: target-health.elb.k8s.cce/cceaddon-nginx-ingress-controller
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 82
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: cceaddon-nginx-ingress
+  serviceAccountName: cceaddon-nginx-ingress
+  terminationGracePeriodSeconds: 300
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 60
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 60
+  volumes:
+  - hostPath:
+      path: /etc/localtime
+      type: File
+    name: localtime
+  - name: webhook-cert
+    secret:
+      defaultMode: 416
+      secretName: cceaddon-nginx-ingress-admission
+  - name: kube-api-access-f9k8g
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:21:12Z"
+    message: '[{"listener_port":80,"condition_status":"True"},{"listener_port":443,"condition_status":"True"}]'
+    status: "True"
+    type: target-health.elb.k8s.cce/cceaddon-nginx-ingress-controller
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:50Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:50Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:21:13Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:21:06Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-08-08T07:20:46Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://0e9c444e42885dd1d6070b473b5e51968de2aa9359100118da7b3ecb327bb495
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/nginx-ingress:v1.11.5
+    imageID: swr.tr-west-1.myhuaweicloud.com/hwofficial/nginx-ingress@sha256:5fdc326392a59c179ff6025475aea2cb1b49b943163659bd0560d2e1bb099792
+    lastState: {}
+    name: nginx-ingress-controller
+    ready: true
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2025-08-08T07:20:50Z"
+    volumeMounts:
+    - mountPath: /etc/localtime
+      name: localtime
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /usr/local/certificates/
+      name: webhook-cert
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-f9k8g
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.0.6
+  hostIPs:
+  - ip: 192.168.0.6
+  initContainerStatuses:
+  - containerID: containerd://1d9fdab32a4af0f11dbfad2a902d9603b341366e5a6dffa5fc703da1748e09ca
+    image: swr.tr-west-1.myhuaweicloud.com/hwofficial/nginx-ingress:v1.11.5
+    imageID: swr.tr-west-1.myhuaweicloud.com/hwofficial/nginx-ingress@sha256:5fdc326392a59c179ff6025475aea2cb1b49b943163659bd0560d2e1bb099792
+    lastState: {}
+    name: setsysctl
+    ready: true
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: containerd://1d9fdab32a4af0f11dbfad2a902d9603b341366e5a6dffa5fc703da1748e09ca
+        exitCode: 0
+        finishedAt: "2025-08-08T07:20:49Z"
+        reason: Completed
+        startedAt: "2025-08-08T07:20:49Z"
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-f9k8g
+      readOnly: true
+      recursiveReadOnly: Disabled
+  phase: Running
+  podIP: 192.168.0.67
+  podIPs:
+  - ip: 192.168.0.67
+  qosClass: Burstable
+  startTime: "2025-08-08T07:20:46Z"
